@@ -1,0 +1,598 @@
+﻿
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* =========================================
+   ATHRON — FUTURISTIC AI DESIGN SYSTEM
+   ========================================= */
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-bg: #0b1220;
+  --color-bg-elev: #121b2e;
+  --color-panel: rgba(18, 27, 46, 0.72);
+  --color-panel-solid: #141d31;
+  --color-line: rgba(148, 163, 196, 0.18);
+  --color-line-strong: rgba(148, 163, 196, 0.38);
+
+  --color-text: #edf2fb;
+  --color-muted: #98a6c3;
+
+  --color-cyan: #38bdf8;
+  --color-magenta: #818cf8;
+  --color-violet: #6366f1;
+  --color-green: #34d399;
+  --color-amber: #fbbf24;
+  --color-red: #fb7185;
+
+  --shadow-glow-cyan:
+    0 0 0 1px rgba(56,189,248,0.28),
+    0 0 24px rgba(56,189,248,0.16);
+
+  --shadow-glow-magenta:
+    0 0 0 1px rgba(129,140,248,0.28),
+    0 0 24px rgba(129,140,248,0.16);
+}
+
+/* =========================================
+   ROOT VARIABLES
+   ========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --app-bg: #0b1220;
+  --app-bg-2: #101a2d;
+  --app-text: #edf2fb;
+  --app-muted: #98a6c3;
+
+  --app-panel: rgba(18, 27, 46, 0.72);
+  --app-panel-solid: #141d31;
+
+  --app-line: rgba(148, 163, 196, 0.18);
+  --app-line-strong: rgba(148, 163, 196, 0.38);
+
+  --app-cyan: #38bdf8;
+  --app-magenta: #818cf8;
+  --app-violet: #6366f1;
+  --app-green: #34d399;
+  --app-amber: #fbbf24;
+  --app-red: #fb7185;
+
+  --app-shadow: 0 12px 40px rgba(2, 8, 23, 0.45);
+
+  --glow-cyan:
+    0 0 10px rgba(56,189,248,0.28),
+    0 0 28px rgba(56,189,248,0.14);
+
+  --glow-magenta:
+    0 0 10px rgba(129,140,248,0.28),
+    0 0 28px rgba(129,140,248,0.14);
+}
+
+/* =========================================
+   LIGHT THEME
+   ========================================= */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --app-bg: #f3f7fb;
+  --app-bg-2: #eaf1f8;
+  --app-text: #18243d;
+  --app-muted: #5f7392;
+
+  --app-panel: rgba(255,255,255,0.78);
+  --app-panel-solid: #ffffff;
+
+  --app-line: rgba(71, 94, 140, 0.16);
+  --app-line-strong: rgba(71, 94, 140, 0.32);
+
+  --app-cyan: #0284c7;
+  --app-magenta: #6366f1;
+  --app-violet: #4f46e5;
+  --app-green: #059669;
+  --app-amber: #d97706;
+  --app-red: #e11d48;
+
+  --app-shadow: 0 10px 30px rgba(30, 41, 66, 0.1);
+}
+
+/* =========================================
+   GLOBAL RESET
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--app-text);
+
+  background:
+    radial-gradient(
+      ellipse at 12% 10%,
+      rgba(56, 189, 248, 0.12),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 88% 14%,
+      rgba(99, 102, 241, 0.13),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(16, 185, 129, 0.06),
+      transparent 45%
+    ),
+    linear-gradient(180deg, var(--app-bg-2) 0%, var(--app-bg) 100%);
+
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease, transform 180ms ease, filter 180ms ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: white;
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 196, 0.24);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* =========================================
+   INTERACTIVE GLOW
+   ========================================= */
+
+.interactive-glow {
+  position: relative;
+  transition: transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease, color 180ms ease;
+}
+
+.interactive-glow:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.18),
+    0 10px 28px rgba(2, 8, 23, 0.28),
+    0 0 24px rgba(56, 189, 248, 0.12);
+}
+
+.interactive-glow:active {
+  transform: translateY(0);
+}
+
+/* Global hover glow for interactive elements */
+button:hover,
+a:hover,
+[role="button"]:hover,
+input:hover,
+textarea:hover,
+select:hover {
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.14),
+    0 0 18px rgba(56, 189, 248, 0.1);
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.2),
+    0 0 20px rgba(56, 189, 248, 0.12);
+}
+
+/* =========================================
+   GLASSMORPHISM
+   ========================================= */
+
+.glass {
+  background: var(--app-panel);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+
+  border: 1px solid var(--app-line);
+  box-shadow: var(--app-shadow);
+
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    transform 260ms ease,
+    background-color 260ms ease;
+}
+
+.glass:hover {
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.1),
+    0 0 28px rgba(56, 189, 248, 0.1),
+    var(--app-shadow);
+}
+
+.glass-strong {
+  background: color-mix(
+    in srgb,
+    var(--app-panel-solid) 84%,
+    transparent
+  );
+
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+
+  border: 1px solid var(--app-line-strong);
+  box-shadow: var(--app-shadow);
+
+  transition: all 260ms ease;
+}
+
+.glass-strong:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 0 18px rgba(56, 189, 248, 0.1),
+    0 0 34px rgba(99, 102, 241, 0.08),
+    var(--app-shadow);
+}
+
+/* =========================================
+   NEON BORDERS
+   ========================================= */
+
+.neon-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.neon-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0,240,255,0.8),
+    rgba(139,92,246,0.3),
+    rgba(255,43,214,0.7)
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  opacity: 0.65;
+
+  transition: opacity 300ms ease;
+}
+
+.neon-border:hover::before {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(0,240,255,0.5));
+}
+
+/* =========================================
+   TEXT GLOW EFFECTS
+   ========================================= */
+
+.text-glow-cyan {
+  color: var(--app-cyan);
+
+  text-shadow:
+    0 0 5px rgba(0,240,255,0.7),
+    0 0 15px rgba(0,240,255,0.5),
+    0 0 35px rgba(0,240,255,0.3);
+}
+
+.text-glow-magenta {
+  color: var(--app-magenta);
+
+  text-shadow:
+    0 0 5px rgba(255,43,214,0.7),
+    0 0 15px rgba(255,43,214,0.5),
+    0 0 35px rgba(255,43,214,0.3);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--app-cyan),
+    var(--app-violet),
+    var(--app-magenta),
+    var(--app-cyan)
+  );
+
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: gradientMove 6s linear infinite;
+}
+
+@keyframes gradientMove {
+  to {
+    background-position: 300% center;
+  }
+}
+
+/* =========================================
+   GLOW UTILITIES
+   ========================================= */
+
+.glow-cyan {
+  box-shadow:
+    0 0 5px rgba(0,240,255,0.45),
+    0 0 15px rgba(0,240,255,0.25),
+    0 0 35px rgba(0,240,255,0.12);
+}
+
+.glow-magenta {
+  box-shadow:
+    0 0 5px rgba(255,43,214,0.45),
+    0 0 15px rgba(255,43,214,0.25),
+    0 0 35px rgba(255,43,214,0.12);
+}
+
+.glow-violet {
+  box-shadow:
+    0 0 8px rgba(139,92,246,0.5),
+    0 0 24px rgba(139,92,246,0.25);
+}
+
+/* =========================================
+   BUTTON EFFECTS
+   ========================================= */
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-neon {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.1);
+
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.08),
+    0 10px 24px rgba(2, 8, 23, 0.2);
+
+  transition: all 220ms ease;
+}
+
+.btn-neon:hover {
+  background: rgba(56, 189, 248, 0.16);
+
+  border-color: rgba(56, 189, 248, 0.7);
+
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.16),
+    0 0 24px rgba(56, 189, 248, 0.18),
+    0 14px 30px rgba(2, 8, 23, 0.26);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   ANIMATED NEON LINE
+   ========================================= */
+
+.neon-line {
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--app-cyan),
+    var(--app-violet),
+    var(--app-magenta),
+    transparent
+  );
+
+  box-shadow:
+    0 0 8px rgba(0,240,255,0.4),
+    0 0 18px rgba(139,92,246,0.2);
+}
+
+/* =========================================
+   PULSING ANIMATIONS
+   ========================================= */
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0,240,255,0.15);
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px rgba(0,240,255,0.4),
+      0 0 35px rgba(0,240,255,0.15);
+  }
+}
+
+.neon-pulse {
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+/* Edge pulse */
+@keyframes pulseEdge {
+  0% {
+    box-shadow: inset 0 0 0 0 rgba(0,240,255,0);
+  }
+
+  30% {
+    box-shadow:
+      inset 0 0 0 2px rgba(0,240,255,0.7),
+      inset 0 0 120px rgba(0,240,255,0.16);
+  }
+
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(0,240,255,0);
+  }
+}
+
+.edge-pulse {
+  animation: pulseEdge 900ms ease-out;
+}
+
+/* =========================================
+   SHIMMER / LOADING
+   ========================================= */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(140,170,255,0.06) 25%,
+    rgba(140,170,255,0.14) 37%,
+    rgba(140,170,255,0.06) 63%
+  );
+
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+/* =========================================
+   FUTURISTIC GRID BACKGROUND
+   ========================================= */
+
+.page-grid {
+  background-image:
+    linear-gradient(
+      rgba(0,240,255,0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0,240,255,0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+}
+
+/* =========================================
+   HOVER INTERACTIONS
+   ========================================= */
+
+.hover-lift {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0,240,255,0.12);
+}
+
+.hover-glow {
+  transition: all 300ms ease;
+}
+
+.hover-glow:hover {
+  box-shadow:
+    0 0 12px rgba(0,240,255,0.3),
+    0 0 28px rgba(0,240,255,0.12);
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+   ========================================= */
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--app-cyan);
+  outline-offset: 4px;
+
+  box-shadow:
+    0 0 10px rgba(0,240,255,0.35),
+    0 0 25px rgba(0,240,255,0.15);
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
